@@ -2,6 +2,9 @@
 import { Image } from "astro:assets";
 import { contact } from "../data/site";
 import logo from "../assets/logo.png";
+import { useT } from "../i18n";
+
+const { t } = useT(Astro.url);
 
 const socials = [
   { label: "Facebook", href: contact.facebook, path: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" },
@@ -12,7 +15,7 @@ const socials = [
 const info = [
   { href: `mailto:${contact.email}`, text: contact.email, path: "M3 6h18v12H3zM3 7l9 6 9-6" },
   { href: `tel:${contact.phone.replace("-", "")}`, text: contact.phone, path: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" },
-  { href: "https://maps.google.com/?q=Monnis+Building+Ulaanbaatar", text: contact.address, path: "M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { href: "https://maps.google.com/?q=Monnis+Building+Ulaanbaatar", text: t.footer.address, path: "M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
 ];
 ---
 
@@ -21,13 +24,13 @@ const info = [
 
   <div class="glass-dark mx-auto w-[min(1180px,100%)] rounded-[36px] px-6 pt-12 pb-7 sm:px-10">
     <div class="grid items-center gap-10 md:grid-cols-[1fr_auto_1fr] md:gap-12" data-stagger>
-      <a href="#" aria-label="FinUp — дээш буцах" data-cursor-label="Дээш ↑" class="group relative order-first justify-self-center md:order-none md:col-start-2" data-reveal>
+      <a href="#" aria-label={t.footer.toTop} data-cursor-label={t.footer.toTopCursor} class="group relative order-first justify-self-center md:order-none md:col-start-2" data-reveal>
         <span class="pointer-events-none absolute inset-0 -z-10 scale-150 rounded-full bg-mint/15 opacity-60 blur-[60px] transition-opacity duration-500 group-hover:opacity-100"></span>
         <Image src={logo} alt="FinUp" width={300} densities={[1, 2]} class="block h-[clamp(56px,8vw,104px)] w-auto transition-transform duration-500 group-hover:-translate-y-1" />
       </a>
 
       <div class="text-center md:col-start-1 md:row-start-1 md:text-left" data-reveal>
-        <p class="font-display text-lg font-semibold text-ink">Санхүүдээ үсрэлт хийе</p>
+        <p class="font-display text-lg font-semibold text-ink">{t.footer.tagline}</p>
         <div class="mt-4 flex justify-center gap-2.5 md:justify-start">
           {socials.map((s) => (
             <a data-magnetic href={s.href} target="_blank" rel="noopener" aria-label={s.label} class="glass grid size-10 place-items-center rounded-full text-ink transition-colors duration-300 hover:bg-mint hover:text-forest">
@@ -50,10 +53,10 @@ const info = [
     </div>
 
     <div class="mt-10 flex flex-col items-center justify-between gap-1 border-t border-white/10 pt-6 text-center text-xs sm:flex-row sm:text-left">
-      <span>Си И Си Инвестмент ХХК © 2026. Бүх эрх хуулиар хамгаалагдсан</span>
+      <span>{t.footer.copyright}</span>
       <div class="flex gap-5">
-        <a href="/terms" class="inline-flex min-h-11 items-center transition-colors hover:text-mint">Үйлчилгээний нөхцөл</a>
-        <a href="/privacy" class="inline-flex min-h-11 items-center transition-colors hover:text-mint">Нууцлалын бодлого</a>
+        <a href="/terms" class="inline-flex min-h-11 items-center transition-colors hover:text-mint">{t.footer.terms}</a>
+        <a href="/privacy" class="inline-flex min-h-11 items-center transition-colors hover:text-mint">{t.footer.privacy}</a>
       </div>
     </div>
   </div>

@@ -1,6 +1,8 @@
 ---
-const items = ["Хурдан шийдэл", "Барьцаагүй боломж", "Ухаалаг төлөвлөлт", "Найдвартай хамгаалалт", "Богино хугацаат зээл", "Урт хугацаат зээл"];
-const words = ["Санхүүдээ", "үсрэлт", "хийе"];
+import { useT } from "../i18n";
+
+const { t } = useT(Astro.url);
+const { items, words } = t.marquee;
 const bigWords = [...words, ...words, ...words, ...words];
 const spark = "M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12 6.4-.6 11.4-5.6 12-12z";
 const bigRow = "flex w-max items-center gap-12 whitespace-nowrap py-5 font-display text-[clamp(56px,9vw,128px)] leading-none font-extrabold tracking-[-.04em]";

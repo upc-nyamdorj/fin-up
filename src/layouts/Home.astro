@@ -1,0 +1,30 @@
+---
+// the one-page site, shared by / (mn) and /en; language comes from the URL
+import Layout from "./Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import Products from "../components/Products.astro";
+import Features from "../components/Features.astro";
+import Calculator from "../components/Calculator.astro";
+import Faq from "../components/Faq.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Footer from "../components/Footer.astro";
+import { useT } from "../i18n";
+
+const { t } = useT(Astro.url);
+---
+
+<Layout title={t.meta.title} description={t.meta.description}>
+  <Nav />
+  <Hero />
+  <Marquee />
+  <main>
+    <Products />
+    <Features />
+    <Calculator />
+    <Faq />
+    <HowItWorks />
+  </main>
+  <Footer />
+</Layout>

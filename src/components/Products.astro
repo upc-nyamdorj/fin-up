@@ -2,39 +2,41 @@
 import SectionHead from "./SectionHead.astro";
 import Swirl from "./Swirl.astro";
 import { products, fmt } from "../data/site";
+import { useT } from "../i18n";
 
+const { t } = useT(Astro.url);
 const looks = [
-  { card: "glass-green", tag: "Хурдан шийдэл", button: "btn-gloss" },
-  { card: "glass-blue", tag: "Их дүн, урт хугацаа", button: "glass hover:text-mint" },
+  { card: "glass-green", button: "btn-gloss" },
+  { card: "glass-blue", button: "glass hover:text-mint" },
 ];
 ---
 
 <section id="products" class="relative py-16 sm:py-20 lg:py-24">
   <Swirl name="wave" data-swirl sizes="560px" class="absolute top-8 right-[max(-40px,calc(50%-640px))] hidden w-[560px] xl:block" />
   <div class="relative mx-auto w-[min(1180px,100%-32px)]">
-    <SectionHead eyebrow="Бүтээгдэхүүн">
-      <Fragment slot="title">ЗОРИЛГОДОО ТОХИРСОН<br />ҮСРЭЛТЭЭ ХИЙ</Fragment>
-      Богино болон урт хугацаат зээлийн нөхцөлийг харьцуулж, өөрт тохирохыг нь сонгоорой.
+    <SectionHead eyebrow={t.products.eyebrow}>
+      <Fragment slot="title">{t.products.title[0]}<br />{t.products.title[1]}</Fragment>
+      {t.products.lead}
     </SectionHead>
 
     <div class="grid gap-6 md:grid-cols-2" data-stagger data-spotlight-group>
       {products.map((p, i) => {
         const rows = [
-          { label: "Хэмжээ", value: `${fmt(p.min)} – ${fmt(p.max)}` },
-          { label: "Хугацаа", value: `${p.terms.join(", ")} сар` },
-          { label: "Хүү", value: `${p.rate}%` },
-          { label: "Шимтгэл", value: `${p.fee}%` },
+          { label: t.products.rows.amount, value: `${fmt(p.min)} – ${fmt(p.max)}` },
+          { label: t.products.rows.term, value: `${p.terms.join(", ")} ${t.product.months}` },
+          { label: t.products.rows.rate, value: `${p.rate}%` },
+          { label: t.products.rows.fee, value: `${p.fee}%` },
         ];
         return (
           <article data-product-card class:list={["spotlight group relative flex flex-col overflow-hidden rounded-[32px] p-7 transition duration-500 hover:-translate-y-1 sm:p-10", looks[i].card]} data-reveal>
             <span class="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-full bg-mint/15 blur-[90px] transition-transform duration-1000 group-hover:-translate-x-24"></span>
 
             <span class="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-mint/20 bg-mint/10 px-3 py-1 text-xs font-semibold text-mint">
-              <b class="size-1.5 rounded-full bg-mint animate-blink"></b>{looks[i].tag}
+              <b class="size-1.5 rounded-full bg-mint animate-blink"></b>{t.products.tags[i]}
             </span>
-            <h3 class="text-[24px] leading-tight font-bold tracking-[-.02em] lg:text-[28px]">{p.name}</h3>
+            <h3 class="text-[24px] leading-tight font-bold tracking-[-.02em] lg:text-[28px]">{t.product.names[p.key]}</h3>
 
-            <span class="mt-6 text-sm text-muted">Дээд хэмжээ</span>
+            <span class="mt-6 text-sm text-muted">{t.products.max}</span>
             <div data-max={p.max} class="font-display text-[clamp(36px,4.4vw,52px)] font-extrabold tracking-[-.03em] tabular-nums bg-linear-to-r from-white to-mint bg-clip-text text-transparent">0₮</div>
 
             <dl class="mt-6 mb-8 divide-y divide-white/10 border-y border-white/10">
@@ -47,7 +49,7 @@ const looks = [
             </dl>
 
             <a data-magnetic href="#calc" data-pick={p.key} class:list={["group/btn mt-auto inline-flex items-center gap-2.5 self-start rounded-full px-[26px] py-3.5 font-display font-semibold transition", looks[i].button]}>
-              Тооцоолох
+              {t.products.cta}
               <svg class="size-4 transition-transform group-hover/btn:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6" /></svg>
             </a>
           </article>

@@ -4,8 +4,10 @@ import "../styles/global.css";
 import onestCyrillic from "@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2?url";
 // Mongolian Ү/Ө live in the cyrillic-ext subset
 import onestCyrillicExt from "@fontsource-variable/onest/files/onest-cyrillic-ext-wght-normal.woff2?url";
+import onestLatin from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
 import { getImage } from "astro:assets";
-import { appLinks, contact, faqs } from "../data/site";
+import { appLinks, contact } from "../data/site";
+import { dicts, homePath, langs, useT } from "../i18n";
 import logo from "../assets/logo.png";
 
 interface Props {
@@ -16,9 +18,12 @@ interface Props {
 }
 
 const { title, description, intro = true } = Astro.props;
+const { lang, t } = useT(Astro.url);
 // build.format "file" gives /terms.html; the served URL is /terms (cleanUrls)
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
+// the home page exists in every language; other pages are Mongolian only
+const isHome = langs.some((l) => canonical.pathname === homePath[l]);
 // splash wordmark: the logo cut into F·i·n·U·p (x ranges in the 1047×400 source) so each piece can animate
 const splashLogo = await getImage({ src: logo, width: 640 });
 const splashParts = [[0, 215], [215, 303], [303, 541], [541, 806], [806, 1047]];
@@ -27,6 +32,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "FinancialService",
+    inLanguage: lang,
     name: "FinUp",
     url: Astro.site!.href,
     logo: new URL("/apple-touch-icon.png", Astro.site).href,
@@ -34,20 +40,21 @@ const jsonLd = [
     description,
     email: contact.email,
     telephone: contact.phone,
-    address: { "@type": "PostalAddress", streetAddress: contact.address, addressLocality: "Улаанбаатар", addressCountry: "MN" },
+    address: { "@type": "PostalAddress", streetAddress: t.footer.address, addressLocality: t.meta.locality, addressCountry: "MN" },
     areaServed: "MN",
     sameAs: [contact.facebook, contact.instagram, appLinks.ios, appLinks.android],
   },
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    inLanguage: lang,
+    mainEntity: t.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   },
 ];
 ---
 
 <!doctype html>
-<html lang="mn">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,13 +62,16 @@ const jsonLd = [
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a1833" />
     <link rel="canonical" href={canonical} />
+    {isHome && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(homePath[l], Astro.site)} />)}
+    {isHome && <link rel="alternate" hreflang="x-default" href={new URL(homePath.mn, Astro.site)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FinUp" />
-    <meta property="og:locale" content="mn_MN" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    {isHome && langs.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={dicts[l].meta.ogLocale} />)}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -75,10 +85,16 @@ const jsonLd = [
     <meta name="apple-itunes-app" content="app-id=6779099419" />
 
     <!-- organization + FAQ schema describe the home page only -->
-    {canonical.pathname === "/" && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    <!-- Mongolian text is mostly the Cyrillic subset (Ө Ү live in the tiny Cyrillic Ext one, inlined by Vite) -->
-    <link rel="preload" href={onestCyrillic} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={onestCyrillicExt} as="font" type="font/woff2" crossorigin />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <!-- Mongolian text is mostly the Cyrillic subset (Ө Ү live in the tiny Cyrillic Ext one, inlined by Vite); English needs only Latin -->
+    {lang === "en" ? (
+      <link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
+    ) : (
+      <>
+        <link rel="preload" href={onestCyrillic} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={onestCyrillicExt} as="font" type="font/woff2" crossorigin />
+      </>
+    )}
     <!-- splash intro on every full load (skipped for reduced motion); set before first paint so it never flashes -->
     {intro && (
       <script is:inline>

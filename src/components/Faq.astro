@@ -1,14 +1,17 @@
 ---
 import SectionHead from "./SectionHead.astro";
-import { contact, faqs } from "../data/site";
+import { contact } from "../data/site";
+import { useT } from "../i18n";
+
+const { t } = useT(Astro.url);
 ---
 
 <section id="faq" class="relative py-16 sm:py-20 lg:py-24">
   <div class="mx-auto grid w-[min(1180px,100%-32px)] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
     <div class="lg:sticky lg:top-28 lg:self-start">
-      <SectionHead eyebrow="Түгээмэл асуулт" class="mb-8">
-        <Fragment slot="title">Танд асуулт<br />байна уу?</Fragment>
-        Хариултаа олохгүй бол бидэнтэй холбогдоорой.
+      <SectionHead eyebrow={t.faq.eyebrow} class="mb-8">
+        <Fragment slot="title">{t.faq.title[0]}<br />{t.faq.title[1]}</Fragment>
+        {t.faq.lead}
       </SectionHead>
       <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap" data-reveal>
         <a data-magnetic href={`mailto:${contact.email}`} class="glass rounded-full px-4 py-3 text-center font-display text-sm font-semibold transition-colors hover:text-mint sm:px-5">{contact.email}</a>
@@ -17,7 +20,7 @@ import { contact, faqs } from "../data/site";
     </div>
 
     <div class="grid gap-3" data-stagger>
-      {faqs.map((f, i) => (
+      {t.faq.items.map((f, i) => (
         <div data-faq data-reveal class="spotlight glass group rounded-[24px] data-[open]:border-mint/40 data-[open]:[--tint:rgb(1_174_118/.18)]">
           <button type="button" aria-expanded="false" aria-controls={`faq-${i}`} class="flex w-full cursor-pointer items-center gap-3.5 px-5 py-5 text-left sm:gap-5 sm:px-6 sm:py-5.5">
             <span class="font-display text-sm font-bold text-white/20 tabular-nums transition-colors group-data-[open]:text-mint">0{i + 1}</span>

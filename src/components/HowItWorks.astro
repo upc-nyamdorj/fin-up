@@ -7,13 +7,12 @@ import s2 from "../assets/screens/screen-2.jpg";
 import s3 from "../assets/screens/screen-3.jpg";
 import s5 from "../assets/screens/screen-5.jpg";
 import s6 from "../assets/screens/screen-6.jpg";
+import { useT } from "../i18n";
 
-const steps = [
-  { title: "Нэвтрэх", text: "Утасны дугаар болон нууц үг эсвэл Face ID-аар нэвтэрнэ.", screen: s3, alt: "Нэвтрэх дэлгэц" },
-  { title: "Баталгаажуулах", text: "Иргэний үнэмлэх, ДАН болон гарын үсгээ баталгаажуулна.", screen: s5, alt: "Баталгаажуулалтын дэлгэц" },
-  { title: "Боломжит дүнгээ тооцоол", text: "Нэг товшилтоор танд олгох санхүүжилтын дүнг тооцно.", screen: s2, alt: "Зээлийн дүн тооцох дэлгэц" },
-  { title: "Хүсэлтээ илгээ", text: "Тооцсон дүнгээс сонгож, санхүүжилтээ шууд аваарай.", screen: s6, alt: "Урт хугацаат зээлийн танилцуулга дэлгэц" },
-];
+const { t } = useT(Astro.url);
+
+const screens = [s3, s5, s2, s6];
+const steps = t.guide.steps.map((s, i) => ({ ...s, screen: screens[i] }));
 ---
 
 <section id="guide" class="relative overflow-x-clip py-16 sm:py-20 lg:flex lg:min-h-screen lg:items-center lg:py-10">
@@ -21,9 +20,9 @@ const steps = [
 
   <div class="mx-auto grid w-[min(1180px,100%-32px)] items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-20">
     <div class="contents lg:block">
-      <SectionHead eyebrow="Апп ашиглах заавар" class="lg:mb-8">
-        <Fragment slot="title">Дөрөвхөн алхам</Fragment>
-        Салбар руу явах, цаас бөглөх шаардлагагүй. Бүгд таны гар утсанд.
+      <SectionHead eyebrow={t.guide.eyebrow} class="lg:mb-8">
+        <Fragment slot="title">{t.guide.title}</Fragment>
+        {t.guide.lead}
       </SectionHead>
 
       <a data-magnetic href={youtubeGuide} target="_blank" rel="noopener" class="group justify-self-start inline-flex items-center gap-3 lg:mb-8 rounded-full border border-white/15 py-2 pr-5 pl-2 font-display text-sm font-semibold transition-colors hover:border-mint hover:text-mint" data-reveal>
@@ -31,7 +30,7 @@ const steps = [
           <span class="absolute inset-0 rounded-full bg-[#ff0033] opacity-60 animate-ping"></span>
           <svg class="relative ml-0.5 size-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" /></svg>
         </span>
-        YouTube-ээс видео заавар үзэх
+        {t.guide.video}
       </a>
 
       <div id="step-track" class="relative order-3 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:order-none lg:mx-0 lg:grid lg:gap-3 lg:overflow-visible lg:px-0" data-stagger>
